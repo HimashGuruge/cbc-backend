@@ -1,5 +1,5 @@
-import Product from '../models/product.js';
 import { isAdmin } from '../controller/userController.js'; // isAdmin function එක ආනයනය කරනවා.
+import Product from '../models/product.js';
 
 export function createProduct(req, res) {
 
@@ -19,16 +19,55 @@ export function createProduct(req, res) {
             });
         }
     ).catch((err) => {
-        res.json({
-            message: err.message // දෝෂයක් ඇතිවුවහොත් එය JSON ආකාරයෙන් යවනවා.
+        res.status(500).json({
+            error: err // දෝෂයක් ඇතිවුවහොත් එය JSON ආකාරයෙන් යවනවා.
         });
     });
 }
 
 export function getProduct(req, res) {
     Product.find().then((productList) => {
-        res.json({
-            list: productList // productList එක JSON ආකාරයෙන් පිළිතුර යවනවා.
-        });
+        res.json(
+             productList // productList එක JSON ආකාරයෙන් පිළිතුර යවනවා.
+        );
     });
 }
+
+
+
+export function deleteProduct(req, res) {
+  if (!isAdmin(req)) {
+    return res.status(403).json({
+      message: "Please login as administrator to delete product"
+    });
+  }
+
+  const productId = req.params.productId;
+
+  Product.deleteOne({ productId: productId }).then(()=>(
+    res.status(200).json({
+      message: "Product deleted successfully"
+    })
+  )).catch((err) => {
+    res.status(500).json({
+      error: err
+    });
+  }).catch((err) => {
+    res.status(500).json({
+      error: err, message: "somthing connection failure"
+    });
+  })
+    
+
+    
+  }
+  
+   
+
+
+
+
+
+
+
+

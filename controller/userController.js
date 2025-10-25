@@ -1,9 +1,9 @@
-import User from '../models/user.js';
 import bcrypt from 'bcrypt'; // bcrypt ආනයනය කරනවා මුරපද හැෂ් කිරීම සඳහා.
+import User from '../models/user.js';
 
 
-import jwt from 'jsonwebtoken'; // JWT ආනයනය කරනවා පරිශීලකයාගේ තොරතුරු සුරක්ෂිත කිරීම සඳහා.
 import dotenv from 'dotenv';
+import jwt from 'jsonwebtoken'; // JWT ආනයනය කරනවා පරිශීලකයාගේ තොරතුරු සුරක්ෂිත කිරීම සඳහා.
 
 dotenv.config();
 
@@ -98,7 +98,23 @@ export function loginUser(req, res) {
                 // සාර්ථක ලොගින් පණිවිඩයක් එක්ක ටෝකනය යවනවා
                 res.json({
                     message: "Login Success",
-                    token: token
+                    token: token,
+                    user:{
+                        firstname: user.firstname,
+                        lastname: user.lastname,
+                        type: user.type,
+                        profilepicture: user.profilepicture,
+                        email: user.email
+
+                    }
+
+                    
+                });
+            }else
+            {
+                // මුරපදය වැරදි නම් දෝෂ පණිවිඩයක් යවනවා
+                res.json({
+                    message: "Password Incorrect"
                 });
             }
         }

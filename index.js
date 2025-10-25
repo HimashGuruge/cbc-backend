@@ -1,14 +1,14 @@
-import express from "express"; // Express ගේනවා, වෙබ් server හදන්න
 import bodyParser from "body-parser"; // Body Parser ගේනවා, එන දත්ත ගන්න
-import mongoose from "mongoose"; // Mongoose ගේනවා, MongoDB එක්ක වැඩ කරන්න
 import dotenv from "dotenv"; // Dotenv ගේනවා, environment variables ගන්න
+import express from "express"; // Express ගේනවා, වෙබ් server හදන්න
 import jwt from "jsonwebtoken"; // JWT ගේනවා, ටෝකන් verify කරන්න
+import mongoose from "mongoose"; // Mongoose ගේනවා, MongoDB එක්ක වැඩ කරන්න
 
 import cors from "cors"; // CORS ගේනවා, cross-origin requests වලට
 
-import userRouter from "./routes/userRouter.js"; // User routes ගේනවා
-import productRouter from "./routes/productRouter.js"; // Product routes ගේනවා
 import orderRouter from "./routes/orderRouter.js";
+import productRouter from "./routes/productRouter.js"; // Product routes ගේනවා
+import userRouter from "./routes/userRouter.js"; // User routes ගේනවා
 
 dotenv.config(); // Environment variables ලෝඩ් කරනවා
 
@@ -48,8 +48,8 @@ app.use((req, res, next) => {
 });
 
 app.use("/api/users", userRouter); // User routes යොදනවා
-app.use("/api/products", productRouter); // Product routes යොදනවා
 app.use("/api/orders", orderRouter); // Order routes යොදනවා
+app.use("/api/products", productRouter); // Product routes යොදනවා
 
 
 app.listen(5000, () => {
